@@ -184,7 +184,7 @@ const invitationConfig = {
       {
         label: '셔틀 Shuttle',
         title: '정자역 2번 출구',
-        copy: '11:30 ~ 14:30 15분 간격 운행 (25인승) 예정입니다.'
+        copy: '11:30 ~ 12:30 15분 간격 운행 (25인승) 예정입니다.'
       },
       {
         label: '주소 Address',
@@ -1783,19 +1783,6 @@ function setupRsvp() {
   });
 }
 
-function setupRsvpAutoOpen() {
-  const responded = localStorage.getItem(invitationConfig.rsvp.doneKey) === 'true';
-  if (responded) return;
-
-  const openingIsVisible = Boolean(document.querySelector('[data-opening]'));
-  const delay = openingIsVisible ? 2350 : 350;
-
-  window.setTimeout(() => {
-    if (document.querySelector('.modal.is-open')) return;
-    openModal('rsvpModal');
-  }, delay);
-}
-
 function mount() {
   renderApp();
   setupOpeningSequence();
@@ -1807,8 +1794,6 @@ function mount() {
   setupRsvp();
   setupGuestbook();
   syncRsvpLabel();
-  setupRsvpAutoOpen();
-
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch((error) => {
